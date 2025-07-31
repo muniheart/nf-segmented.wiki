@@ -1,4 +1,36 @@
-Create a YAML file **params_run_1.yaml** of the following format.
+Create file **nfcore_demo.config** with contents,
+```nextflow
+params {
+    run_multiqc = false             // Control when multiqc process is run.
+    image_mounts = null             // Bind-mount specs for squashfs images:
+    slurm_account = ''              // Value to pass with sbatch '--account' option
+}
+
+process {
+    executor = 'slurm'
+    scratch = false
+    clusterOptions  = "--account=${params.slurm_account} --nodes=1"
+    containerOptions = { params.image_mounts ? "-B ${params.image_mounts}" : '' }
+
+    maxRetries = 3
+    errorStrategy           = { task.attempt < process.maxRetries ? 'retry' : 'ignore' }
+
+    withName: MULTIQC {
+        ext.when = { params.run_multiqc }
+    }
+}
+
+profiles {
+    apptainer {
+        apptainer.enabled = true
+        apptainer.envWhitelist = "APPTAINER_MESSAGELEVEL"
+    }
+}
+
+// Don't clean-up or workDir image won't be complete.
+cleanup = false
+```
+Create file **params_run_1.yaml** of the following format.
 
 ```yaml
 # Specify file with list of parameter files that defines the pipeline segmentation.
@@ -7,10 +39,10 @@ dump_hashes: true
 
 nfcore_demo_pipeline: 'nf-core/taxprofiler'
 nfcore_demo_opts: '-profile test,apptainer'
-nfcore_demo_params_file: 'nf_core_demo_params.yaml' # '/path/to/nfcore/demo/params.yml' # Generate with `nf-core launch`
+nfcore_demo_params_file: null # '/path/to/nfcore/demo/params.yml' # Generate with `nf-core launch`
 nfcore_demo_samplesheet: '/path/to/samplesheet/input.csv' # The samplesheet
 nfcore_demo_databases: '/path/to/samplesheet/input.csv' # The databases file
-nfcore_demo_add_config: '/path/to/nf-core/demo/custom.config' # Set configuration, e.g. resources, for nf-core/demo
+nfcore_demo_add_config: 'nfcore_demo.config' # Set configuration, e.g. resources, for nf-core/demo
 
 # SLURM user info lines
 # For example:
@@ -126,40 +158,8 @@ run_kraken2                            : true
 run_bracken                            : true
 run_multiqc                            : true
 ```
-
-Create **nfcore_demo.config**
-```nextflow
-params {
-    run_multiqc = false             // Control when multiqc process is run.
-    image_mounts = null             // Bind-mount specs for squashfs images:
-    slurm_account = ''              // Value to pass with sbatch '--account' option
-}
-
-process {
-    executor = 'slurm'
-    scratch = false
-    clusterOptions  = "--account=${params.slurm_account} --nodes=1"
-    containerOptions = { params.image_mounts ? "-B ${params.image_mounts}" : '' }
-
-    maxRetries = 3
-    errorStrategy           = { task.attempt < process.maxRetries ? 'retry' : 'ignore' }
-
-    withName: MULTIQC {
-        ext.when = { params.run_multiqc }
-    }
-}
-
-profiles {
-    apptainer {
-        apptainer.enabled = true
-        apptainer.envWhitelist = "APPTAINER_MESSAGELEVEL"
-    }
-}
-
-// Don't clean-up or workDir image won't be complete.
-cleanup = false
-```
 Run the pipeline
 ```bash
 $> nextflow run local/nf-segmented -profile apptainer -params-file params_run_1.yaml
 ```
+
