@@ -34,6 +34,41 @@ bind_mounts: ''
 # env_vars: 'LD_LIBRARY_PATH=${LD_LIBRARY_PATH:+$LD_LIBRARY_PATH:}/lib64:/lib/x86_64-linux-gnu:/lib/x86_64-linux-gnu/terminfo,PATH=\${JAVA_HOME:+\$JAVA_HOME:}/alt/system/opt/slurm/bin:$PATH'
 env_vars: ''
 ```
+Create file **input/run_1/params_init.yaml** which disables all pipeline functionality.
+```
+config_profile_name                    : 'segmented execution test'
+config_profile_description             : 'disable all pipeline functionality'
+
+## Input data
+perform_shortread_qc                   : false
+perform_shortread_redundancyestimation : false
+perform_longread_qc                    : false
+shortread_qc_mergepairs                : false
+perform_shortread_complexityfilter     : false
+perform_shortread_hostremoval          : false
+perform_longread_hostremoval           : false
+perform_runmerging                     : false
+hostremoval_reference                  : '/path/to/nf-core/test_datasets/taxprofiler/genome.fa
+sta'
+run_kaiju                              : false
+run_kraken2                            : false
+run_bracken                            : false
+run_malt                               : false
+run_metaphlan                          : false
+run_centrifuge                         : false
+run_diamond                            : false
+run_krakenuniq                         : false
+run_motus                              : false
+run_ganon                              : false
+run_krona                              : false
+run_kmcp                               : false
+krona_taxonomy_directory               : '/path/to/nf-core/test_datasets/taxprofiler/krona_tax
+onomy.tab'
+malt_save_reads                        : false
+kraken2_save_reads                     : false
+centrifuge_save_reads                  : false
+run_profile_standardisation            : false
+```
 Create file **input/run_1/meta.csv** with contents,
 ```yaml
 params_file
@@ -43,139 +78,52 @@ input/run_1/params_3.yaml
 input/run_1/params_4.yaml
 ```
 
-Create 4 parameter files,
+Create 4 parameter files.
+```bash
+for I in {1..4}; do cp params_init.yaml params_${I}.yaml; done
+```
+Append the following lines to the corresponding parameter file.
+
 **input/run_1/params_1.yaml**
 ```yaml
-config_profile_name                    : 'Test profile'
-config_profile_description             : 'Minimal test dataset to check pipeline function'
+config_profile_name                    : 'run_0 segment 1'
+config_profile_description             : 'Test of segmented execution'
 
-## Input data
 perform_shortread_qc                   : true
-perform_shortread_redundancyestimation : false
 perform_longread_qc                    : true
-shortread_qc_mergepairs                : false
-perform_shortread_complexityfilter     : false
-perform_shortread_hostremoval          : false
-perform_longread_hostremoval           : false
-perform_runmerging                     : false
-hostremoval_reference                  : '/path/to/nf-core/test_datasets/taxprofiler/genome.fasta'
-run_kaiju                              : false
-run_kraken2                            : false
-run_bracken                            : false
-run_malt                               : false
-run_metaphlan                          : false
-run_centrifuge                         : false
-run_diamond                            : false
-run_krakenuniq                         : false
-run_motus                              : false
-run_ganon                              : false
-run_krona                              : false
-run_kmcp                               : false
-krona_taxonomy_directory               : '/path/to/nf-core/test_datasets/taxprofiler/krona_taxonomy.tab'
-malt_save_reads                        : true
-kraken2_save_reads                     : true
-centrifuge_save_reads                  : true
-run_profile_standardisation            : false
 ```
-**params_2.yaml**
+**input/run_1/params_2.yaml**
 ```yaml
-config_profile_name                    : 'Test profile'
-config_profile_description             : 'Minimal test dataset to check pipeline function'
+config_profile_name                    : 'run_0 segment 2'
+config_profile_description             : 'Test of segmented execution'
 
-## Input data
 perform_shortread_qc                   : true
-perform_shortread_redundancyestimation : false
 perform_longread_qc                    : true
-shortread_qc_mergepairs                : false
-perform_shortread_complexityfilter     : false
-perform_shortread_hostremoval          : false
 perform_longread_hostremoval           : true
-perform_runmerging                     : false
-hostremoval_reference                  : '/path/to/nf-core/test_datasets/taxprofiler/genome.fasta'
-run_kaiju                              : false
-run_kraken2                            : false
-run_bracken                            : false
-run_malt                               : false
-run_metaphlan                          : false
-run_centrifuge                         : false
-run_diamond                            : false
-run_krakenuniq                         : false
-run_motus                              : false
-run_ganon                              : false
-run_krona                              : false
-run_kmcp                               : false
-krona_taxonomy_directory               : '/path/to/nf-core/test_datasets/taxprofiler/krona_taxonomy.tab'
-malt_save_reads                        : true
-kraken2_save_reads                     : true
-centrifuge_save_reads                  : true
-run_profile_standardisation            : false
 ```
-**params_3.yaml**
+**input/run_1/params_3.yaml**
 ```yaml
-config_profile_name                    : 'Test profile'
-config_profile_description             : 'Minimal test dataset to check pipeline function'
+config_profile_name                    : 'run_0 segment 3'
+config_profile_description             : 'Test of segmented execution'
 
-## Input data
 perform_shortread_qc                   : true
-perform_shortread_redundancyestimation : false
 perform_longread_qc                    : true
-shortread_qc_mergepairs                : false
-perform_shortread_complexityfilter     : false
-perform_shortread_hostremoval          : false
 perform_longread_hostremoval           : true
-perform_runmerging                     : false
-hostremoval_reference                  : '/path/to/nf-core/test_datasets/taxprofiler/genome.fasta'
 run_kaiju                              : true
 run_kraken2                            : true
 run_bracken                            : true
-run_malt                               : false
-run_metaphlan                          : false
-run_centrifuge                         : false
-run_diamond                            : false
-run_krakenuniq                         : false
-run_motus                              : false
-run_ganon                              : false
-run_krona                              : false
-run_kmcp                               : false
-krona_taxonomy_directory               : '/path/to/nf-core/test_datasets/taxprofiler/krona_taxonomy.tab'
-malt_save_reads                        : true
-kraken2_save_reads                     : true
-centrifuge_save_reads                  : true
-run_profile_standardisation            : false
 ```
-**params_4.yaml**
+**input/run_1/params_4.yaml**
 ```yaml
-config_profile_name                    : 'Test profile'
-config_profile_description             : 'Minimal test dataset to check pipeline function'
+config_profile_name                    : 'run_0 segment 4'
+config_profile_description             : 'Test of segmented execution'
 
-## Input data
 perform_shortread_qc                   : true
-perform_shortread_redundancyestimation : false
 perform_longread_qc                    : true
-shortread_qc_mergepairs                : false
-perform_shortread_complexityfilter     : false
-perform_shortread_hostremoval          : false
 perform_longread_hostremoval           : true
-perform_runmerging                     : false
-hostremoval_reference                  : '/path/to/nf-core/test_datasets/taxprofiler/genome.fasta'
 run_kaiju                              : true
 run_kraken2                            : true
 run_bracken                            : true
-run_malt                               : false
-run_metaphlan                          : false
-run_centrifuge                         : false
-run_diamond                            : false
-run_krakenuniq                         : false
-run_motus                              : false
-run_ganon                              : false
-run_krona                              : false
-run_kmcp                               : false
-krona_taxonomy_directory               : '/path/to/nf-core/test_datasets/taxprofiler/krona_taxonomy.tab'
-malt_save_reads                        : true
-kraken2_save_reads                     : true
-centrifuge_save_reads                  : true
-run_profile_standardisation            : false
-
 run_multiqc                            : true
 ```
 
