@@ -9,7 +9,7 @@ Singularity> sbatch --version
 slurm 25.05.0
 ```
 Follow these steps to get slurm operating in the container.
-1. Set parameters `params.slurm.group_line` and `params.slurm.passwd_line` with slurm user info lines from /etc/group and /etc/passwd.
+1. Set parameters `params.slurm.group_line` and `params.slurm.passwd_line` with slurm user info lines from files /etc/group and /etc/passwd.
 2. Add the slurm executables' path to `params.bind_mounts` and to the `PATH` variable of `params.env_vars`.
 3. Diagnose which binaries are missing and add their paths to `params.bind_mounts`.
 4. Diagnose which libraries are missing and add their paths to both the `params.bind_mounts` and to LD_LIBRARY_PATH variable of `params.env_vars`.
