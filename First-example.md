@@ -208,4 +208,4 @@ Singularity> mount | grep work_
  squashfs (ro,nosuid,nodev,relatime,errors=continue)
 ```
 Try listing the contents of the first of these mount points, both inside the container and outside the container.
-Did you notice that the 4th image is not mounted here.  The 4th task has mounted the workdir images from tasks 1-3.  I have constructed the segmentation so that the only process that is run in the 4th task is multiqc.  If you want to mount the image, look in the workdir of the last SQUASH_WORK task.  This will have both the image and a link to its path of origin.  A mount directive can be constructed from these and added to the container launch command.
+Did you notice that the 4th image is not mounted here?  The 4th task has mounted the workdir images from tasks 1-3.  I have constructed the segmentation so that the only process that is run in the 4th task is multiqc.  If you want to mount the image, look in the workdir of the last SQUASH_WORK task.  This will have both the image and a link to its path of origin.  A mount directive can be constructed from these and added to the container launch command.
