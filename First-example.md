@@ -162,4 +162,49 @@ Run the pipeline
 ```bash
 $> nextflow run local/nf-segmented -profile apptainer -params-file params_run_1.yaml --outdir results_run_1
 ```
-
+Directory **results_run_1** will have structure,
+```bash
+├── nextflow.log
+├── nextflow.out
+├── nfcore_demo
+│   ├── bracken
+│   ├── fastp
+│   ├── fastqc
+│   ├── kaiju
+│   ├── kraken2
+│   ├── multiqc
+│   ├── nanoq
+│   ├── nextflow_1.log                          # Log from NFCORE_DEMO task 1
+│   ├── nextflow_2.log                          # Log from NFCORE_DEMO task 2
+│   ├── nextflow_3.log                          # Log from NFCORE_DEMO task 3
+│   ├── nextflow_4.log                          # Log from NFCORE_DEMO task 4
+│   ├── pipeline_info
+│   ├── pipeline_info
+│   │   ├── execution_trace_2025-07-31_22-02-20.txt    # task 1
+│   │   ├── execution_trace_2025-07-31_22-06-01.txt    # task 2
+│   │   ├── execution_trace_2025-07-31_22-08-30.txt    # task 3
+│   │   └── execution_trace_2025-07-31_22-10-40.txt    # task 4
+│   ├── porechop_abi
+│   └── samtools
+├── pipeline_info                                           # pipeline_info from nf-segmented
+│   ├── execution_report_2025-07-31_15-02-10.html
+│   ├── execution_timeline_2025-07-31_15-02-10.html
+│   ├── execution_trace_2025-07-31_15-02-10.txt
+│   └── pipeline_dag_2025-07-31_15-02-10.html
+└── squash_work
+    ├── work_1.sqfs                          # Workdir image from NFCORE_DEMO task 1
+    ├── work_2.sqfs                          # Workdir image from NFCORE_DEMO task 2
+    ├── work_3.sqfs                          # Workdir image from NFCORE_DEMO task 3
+    └── work_4.sqfs                          # Workdir image from NFCORE_DEMO task 4
+```
+The workdirs have been deleted, but the images remain in the workdir of pipeline nf-segmented.  You can navigate to the workdir of the 4th NFCORE_DEMO, grab the launch command from .command.run script, change 'exec' to 'shell', drop the trailing BASH command and launch the container.  See that the images are mounted with,
+```bash
+Singularity> mount | grep work_
+/dev/loop2 on /.../nextflow/run/squash_work/work/0d/96159793742510c73dca62c20778dd/work_1 type
+ squashfs (ro,nosuid,nodev,relatime,errors=continue)
+/dev/loop3 on /.../nextflow/run/squash_work/work/40/dd153fa1c6733f137026dcb03476bc/work_2 type
+ squashfs (ro,nosuid,nodev,relatime,errors=continue)
+/dev/loop4 on /.../nextflow/run/squash_work/work/10/46faddec63feab88871dba69f45e1f/work_3 type
+ squashfs (ro,nosuid,nodev,relatime,errors=continue)
+```
+Try listing the contents of the first of these mount points, both inside the container and outside the container.
