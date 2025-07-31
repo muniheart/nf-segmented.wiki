@@ -40,6 +40,7 @@ params_file
 input/run_1/params_1.yaml
 input/run_1/params_2.yaml
 input/run_1/params_3.yaml
+input/run_1/params_4.yaml
 ```
 
 Create 4 parameter files,
