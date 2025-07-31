@@ -160,6 +160,6 @@ run_multiqc                            : true
 ```
 Run the pipeline
 ```bash
-$> nextflow run local/nf-segmented -profile apptainer -params-file params_run_1.yaml
+$> nextflow run local/nf-segmented -profile apptainer -params-file params_run_1.yaml --outdir results_run_1
 ```
 
