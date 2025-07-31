@@ -33,7 +33,7 @@ I am using the system installed java even though the container has openjdk insta
 If you see, for example,
 ```bash
 Singularity> sbatch --version
-sbatch: error: plugin_load_from_file: dlopen(/arc/system/opt/slurm-25.05.0/lib/slurm/auth_munge.so): libmunge.so.2: cann
+sbatch: error: plugin_load_from_file: dlopen(/alt/system/opt/slurm-25.05.0/lib/slurm/auth_munge.so): libmunge.so.2: cann
 ot open shared object file: No such file or directory
 sbatch: error: Couldn't load specified plugin name for auth/munge: Dlopen of plugin file failed
 sbatch: error: cannot create auth context for auth/munge
