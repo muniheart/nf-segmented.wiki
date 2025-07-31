@@ -49,5 +49,8 @@ $ ldd `which munge`
 ```
 and add `/lib64/libmunge.so.2` to `params.bind_mount` and add `/lib64` to the `LD_LIBRARY_PATH` of `params.env_vars`.
 
-### Hint
+### Hints
+
 At some point you may find that a certain library is missing but by adding its directory to the mount path you introduce another problem.  It may prevent an executable in the container from finding the correct version of the library.  In this case you can mount the library in `/.singularity.d/libs`.  This path is added to `LD_LIBRARY_PATH` by default.
+
+[helpful](https://docs.rc.fas.harvard.edu/kb/singularity-on-the-cluster/)
