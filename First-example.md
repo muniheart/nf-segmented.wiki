@@ -162,6 +162,7 @@ Run the pipeline
 ```bash
 $> nextflow run local/nf-segmented -profile apptainer -params-file params_run_1.yaml --outdir results_run_1
 ```
+### Exploring run results
 Directory **results_run_1** will have structure,
 ```bash
 ├── nextflow.log
@@ -197,7 +198,7 @@ Directory **results_run_1** will have structure,
     ├── work_3.sqfs                          # Workdir image from NFCORE_DEMO task 3
     └── work_4.sqfs                          # Workdir image from NFCORE_DEMO task 4
 ```
-The workdirs have been deleted, but the images remain in the workdir of pipeline nf-segmented.  You can navigate to the workdir of the 4th NFCORE_DEMO, grab the launch command from .command.run script, change 'exec' to 'shell', drop the trailing BASH command and launch the container.  See that the images are mounted with,
+The workdirs of the nested workflow have been deleted, but the images remain in the workdir of pipeline nf-segmented and are published in the outdir.  You can navigate to the workdir of the 4th NFCORE_DEMO task, grab the launch command from .command.run script, change 'exec' to 'shell', drop the trailing BASH command and launch the container.  See that the images are mounted with,
 ```bash
 Singularity> mount | grep work_
 /dev/loop2 on /.../nextflow/run/squash_work/work/0d/96159793742510c73dca62c20778dd/work_1 type
@@ -207,5 +208,19 @@ Singularity> mount | grep work_
 /dev/loop4 on /.../nextflow/run/squash_work/work/10/46faddec63feab88871dba69f45e1f/work_3 type
  squashfs (ro,nosuid,nodev,relatime,errors=continue)
 ```
-Try listing the contents of the first of these mount points, both inside the container and outside the container.
+For convenience while exploring, environment variables `wk1,wk2,...` are defined in the container with the paths of corresponding mount paths.
+```bash
+$ wk1=\path\to\work_1
+$ wk2=\path\to\work_2
+...
+```
+Additionally, when `--create_workdir_symlinks` is set on the command line or through a params-file, symbolic links `work_1,work_2,...` are defined in the task workdir with these values.
+```bash
+$ ln -s \path\to\work_1 wk1
+$ ln -s \path\to\work_2 wk2
+...
+```
+This is only a convenience feature.  The links are not used by the pipeline.
+
+Try listing the contents of the first of these mount points, both inside the container and outside the container.  The contents should only be visible outside the container when `--keep_workdir` was provided on the command-line, or `params.keep_workdir: true` was passed in a params-file.
 Did you notice that the 4th image is not mounted here?  The 4th task has mounted the workdir images from tasks 1-3.  I have constructed the segmentation so that the only process that is run in the 4th task is multiqc.  If you want to mount the image, look in the workdir of the last SQUASH_WORK task.  This will have both the image and a link to its path of origin.  A mount directive can be constructed from these and added to the container launch command.
